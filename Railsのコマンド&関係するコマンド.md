@@ -24,3 +24,13 @@
 
 ### 自動で治せるところを修正してくれる
 `rubocop -A`
+
+## Q&A
+
+### Q. `docker compose up` で rails コンテナが `Could not find <gem名>-<バージョン> in locally installed gems` というエラーで起動しない
+A. Gemfile.lock に追加された gem が、rails コンテナのイメージ（vendor/bundle）にまだインストールされていないことが原因です。以下のコマンドでコンテナ内に bundle install してから起動し直してください。
+
+```
+docker compose run --rm rails bundle install
+docker compose up -d rails sidekiq
+```
